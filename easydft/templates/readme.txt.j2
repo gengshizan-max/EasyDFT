@@ -1,0 +1,64 @@
+EasyDFT 计算任务包
+===================
+
+任务类型 : {{ task_name_zh }} ({{ task_id }})
+分子来源 : SMILES = {{ smiles }}
+计算软件 : {{ software | upper }}
+目标系统 : {{ os_target }}
+计算级别 : {{ functional }} / {{ basis }}
+溶剂     : {{ solvent }}
+电荷     : {{ charge }}
+自旋多重度 : {{ mult }}
+初始结构 : {{ preopt_method }}
+
+这个文件夹里有什么
+------------------
+
+molecule.xyz
+    起始 3D 结构。
+    {% if preopt_method.startswith('xtb') -%}
+    已经过 xTB 半经验级别的几何预优化，质量比力场结构高一档。
+    {%- else -%}
+    RDKit 用 MMFF/UFF 力场预优化得到。如果你装了 xTB，加 --preopt xtb 可以
+    得到更好的初始结构。
+    {%- endif %}
+
+{{ input_filename }}
+    {{ software | upper }} 的输入文件。{{ "拖进 Gaussian 图形界面或者用命令行跑都行。" if software == "gaussian" else "用 ORCA 命令行跑。" }}
+
+{{ submit_script_name }}
+    启动脚本。{{ "Windows：在文件夹里双击它，或者打开 cmd 然后执行 submit.bat。" if os_target == "windows" else "Linux/macOS：在终端里 cd 到此文件夹，然后 bash submit.sh。" }}
+    脚本默认假设 {{ software | upper }} 已经装好、可执行文件在 PATH 上。
+
+README.txt
+    就是这份说明。
+
+怎么跑
+------
+
+{% if os_target == "windows" -%}
+方法 1（最简单）：在这个文件夹里双击 {{ submit_script_name }}。
+方法 2：打开 Command Prompt 进入此文件夹，执行：
+    {% if software == "gaussian" %}g16.exe {{ input_filename }} > {{ output_filename }}{% else %}orca.exe {{ input_filename }} > {{ output_filename }}{% endif %}
+{%- else -%}
+方法 1：cd 到此文件夹，执行 bash {{ submit_script_name }}。
+方法 2：直接：
+    {% if software == "gaussian" %}g16 {{ input_filename }} > {{ output_filename }}{% else %}orca {{ input_filename }} > {{ output_filename }}{% endif %}
+{%- endif %}
+
+跑完之后看哪里
+--------------
+
+主输出在 {{ output_filename }}。优化任务完成后还会出现：
+  - molecule.chk  (Gaussian 检查点文件，可用于继续算别的)
+  - 其他 ORCA / Gaussian 的中间文件
+
+{% if "opt" in task_id -%}
+看几何是否收敛：搜 "Stationary point found"（Gaussian）或 "HURRAY"（ORCA）。
+{%- endif %}
+{% if "freq" in task_id -%}
+看频率是否合理：所有振动频率都应为正（找最小点）；
+若任务是 TS 搜索，应有且仅有一个虚频。
+{%- endif %}
+
+由 EasyDFT v{{ version }} 自动生成。

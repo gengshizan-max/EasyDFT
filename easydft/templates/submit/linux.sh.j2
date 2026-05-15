@@ -1,0 +1,11 @@
+#!/bin/bash
+# EasyDFT submission script (Linux / macOS)
+# Run with:  bash submit.sh
+{% if software == 'gaussian' -%}
+# Requires Gaussian (g16) on PATH.
+g16 {{ input_filename }} > {{ output_filename }}
+{%- else -%}
+# Requires ORCA on PATH.
+orca {{ input_filename }} > {{ output_filename }}
+{%- endif %}
+echo "Job finished. Output written to {{ output_filename }}"

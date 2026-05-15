@@ -1,0 +1,5 @@
+name,smiles,charge,mult
+water,O,0,1
+methanol,CO,0,1
+ammonia,N,0,1
+broken,this_is_not_smiles!!!,0,1

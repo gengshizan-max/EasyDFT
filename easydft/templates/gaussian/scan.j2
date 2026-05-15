@@ -1,0 +1,12 @@
+%chk=molecule.chk
+%mem={{ mem | default('4GB') }}
+%nprocshared={{ nproc | default(4) }}
+# {{ functional }}/{{ basis }} opt=modredundant{% if extra_method %} {{ extra_method }}{% endif %}{% if solvent_gaussian %} scrf=(smd,solvent={{ solvent_gaussian }}){% endif %}
+
+{{ title | default('EasyDFT relaxed bond scan') }} (atoms {{ scan_atom_i_1 }}-{{ scan_atom_j_1 }}, {{ scan_nsteps }} steps of {{ scan_step }} A)
+
+{{ charge }} {{ mult }}
+{{ coord_block }}
+
+B {{ scan_atom_i_1 }} {{ scan_atom_j_1 }} S {{ scan_nsteps }} {{ "%.4f" | format(scan_step) }}
+

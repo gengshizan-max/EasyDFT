@@ -1,0 +1,17 @@
+# EasyDFT Streamlit configuration
+# Used by both local `streamlit run` and Streamlit Cloud deployments.
+
+[server]
+headless = true
+runOnSave = false
+maxUploadSize = 50  # MB — enough for typical Gaussian/ORCA outputs
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+primaryColor = "#0b6e4f"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#f6f6f6"
+textColor = "#1f1f1f"
+font = "sans serif"

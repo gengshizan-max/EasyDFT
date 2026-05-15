@@ -1,0 +1,12 @@
+@echo off
+REM EasyDFT submission script (Windows)
+REM Double-click this file, or run it from a Command Prompt in this folder.
+{% if software == 'gaussian' -%}
+REM Requires Gaussian (g16.exe or g09.exe) on PATH.
+g16.exe {{ input_filename }} > {{ output_filename }}
+{%- else -%}
+REM Requires ORCA (orca.exe) on PATH.
+orca.exe {{ input_filename }} > {{ output_filename }}
+{%- endif %}
+echo Job finished. Output written to {{ output_filename }}
+pause

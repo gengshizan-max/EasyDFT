@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual envs
+.venv/
+venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Job output folders — user-generated calculation packages
+jobs/
+batch_results/
+**/molecule.chk
+**/xtbopt.*
+**/wbo
+**/charges
+
+# Streamlit run logs
+.streamlit/secrets.toml
+.streamlit/_runtime/
+
+# PyInstaller artifacts
+build/
+dist/
+*.spec.lock
+
+# Distribution
+*.egg
+*.tar.gz
+*.whl
+
+# Notebook checkpoints
+.ipynb_checkpoints/

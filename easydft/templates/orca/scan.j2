@@ -1,0 +1,12 @@
+! {{ functional }} {{ basis }}{% if extra_method %} {{ extra_method }}{% endif %} Opt{% if solvent_orca %} CPCM({{ solvent_orca }}){% endif %}
+%maxcore {{ maxcore_mb | default(2000) }}
+%pal nprocs {{ nproc | default(4) }} end
+%geom Scan
+  B {{ scan_atom_i_0 }} {{ scan_atom_j_0 }} = {{ "%.4f" | format(scan_start) }}, {{ "%.4f" | format(scan_end) }}, {{ scan_nsteps }}
+end end
+
+# {{ title | default('EasyDFT relaxed bond scan') }} (atoms {{ scan_atom_i_1 }}-{{ scan_atom_j_1 }}, {{ scan_nsteps }} steps)
+
+* xyz {{ charge }} {{ mult }}
+{{ coord_block }}
+*

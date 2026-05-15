@@ -1,0 +1,13 @@
+! {{ functional }} {{ basis }}{% if extra_method %} {{ extra_method }}{% endif %} IRC{% if solvent_orca %} CPCM({{ solvent_orca }}){% endif %}
+%irc
+  MaxIter   {{ irc_maxpoints | default(60) }}
+  InitHess  calc_anfreq
+end
+%maxcore {{ maxcore_mb | default(2000) }}
+%pal nprocs {{ nproc | default(4) }} end
+
+# {{ title | default('EasyDFT IRC from TS') }}{% if solvent_orca %} [CPCM/{{ solvent_orca }}]{% endif %}
+
+* xyz {{ charge }} {{ mult }}
+{{ coord_block }}
+*

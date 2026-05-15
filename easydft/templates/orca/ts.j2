@@ -1,0 +1,13 @@
+! {{ functional }} {{ basis }}{% if extra_method %} {{ extra_method }}{% endif %} OptTS NumFreq{% if solvent_orca %} CPCM({{ solvent_orca }}){% endif %}
+%geom
+  Calc_Hess true
+  Recalc_Hess 5
+end
+%maxcore {{ maxcore_mb | default(2000) }}
+%pal nprocs {{ nproc | default(4) }} end
+
+# {{ title | default('EasyDFT transition state optimization') }}{% if solvent_orca %} [CPCM/{{ solvent_orca }}]{% endif %}
+
+* xyz {{ charge }} {{ mult }}
+{{ coord_block }}
+*

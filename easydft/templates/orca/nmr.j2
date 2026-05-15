@@ -1,0 +1,9 @@
+! {{ functional }} {{ basis }}{% if extra_method %} {{ extra_method }}{% endif %} NMR{% if solvent_orca %} CPCM({{ solvent_orca }}){% endif %}
+%maxcore {{ maxcore_mb | default(2000) }}
+%pal nprocs {{ nproc | default(4) }} end
+
+# {{ title | default('EasyDFT NMR shielding (GIAO)') }}{% if solvent_orca %} [CPCM/{{ solvent_orca }}]{% endif %}
+
+* xyz {{ charge }} {{ mult }}
+{{ coord_block }}
+*

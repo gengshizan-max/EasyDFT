@@ -1,0 +1,10 @@
+%chk=molecule.chk
+%mem={{ mem | default('4GB') }}
+%nprocshared={{ nproc | default(4) }}
+# {{ functional }}/{{ basis }} opt{% if extra_method %} {{ extra_method }}{% endif %}{% if solvent_gaussian %} scrf=(smd,solvent={{ solvent_gaussian }}){% endif %}
+
+{{ title | default('EasyDFT geometry optimization') }}{% if solvent_gaussian %} [SMD/{{ solvent_gaussian }}]{% endif %}
+
+{{ charge }} {{ mult }}
+{{ coord_block }}
+
